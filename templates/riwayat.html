@@ -1,0 +1,71 @@
+<h1>Riwayat Pesanan</h1>
+
+{% for p in pesanan %}
+
+<p>
+Pesanan #{{ p.id }}
+-
+Rp {{ p.total }}
+</p>
+
+{% endfor %}
+
+<td>
+    <a href="/upload-transfer/{{ p.id }}/"
+       class="btn btn-primary">
+       Upload Transfer
+    </a>
+</td>
+<td>{{ p.metode_pembayaran }}</td>
+<td>
+
+{% if p.status == 'Keranjang' or p.status == 'Diproses' %}
+
+<a
+href="/batalkan-pesanan/{{ p.id }}/"
+class="btn btn-danger btn-sm">
+
+Batalkan
+
+</a>
+
+{% endif %}
+
+</td>
+
+{% if p.bukti_transfer %}
+<a href="{{ p.bukti_transfer.url }}">
+Lihat Bukti
+</a>
+{% endif %}
+
+{% if p.status == 'Diproses' %}
+<span class="badge bg-warning">
+Diproses
+</span>
+
+{% elif p.status == 'Dikirim' %}
+<span class="badge bg-primary">
+Dikirim
+</span>
+
+{% elif p.status == 'Selesai' %}
+<span class="badge bg-success">
+Selesai
+</span>
+
+{% elif p.status == 'Dibatalkan' %}
+<span class="badge bg-danger">
+Dibatalkan
+</span>
+
+{% endif %}
+
+<a
+href="/hapus-semua-riwayat/"
+class="btn btn-danger mb-3"
+onclick="return confirm('Hapus semua riwayat?')">
+
+🗑 Hapus Semua Riwayat
+
+</a>

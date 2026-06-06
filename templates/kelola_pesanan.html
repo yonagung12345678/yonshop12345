@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h2>Kelola Pesanan</h2>
+
+<table class="table">
+
+<tr>
+<th>ID</th>
+<th>User</th>
+<th>Total</th>
+<th>Tanggal</th>
+<th>Bukti</th>
+</tr>
+
+{% for p in pesanan %}
+
+<tr>
+
+<td>{{ p.id }}</td>
+<td>{{ p.user }}</td>
+<td>{{ p.total }}</td>
+<td>{{ p.tanggal }}</td>
+<td>
+
+    <td>
+
+<a href="/pesanan/status/{{ p.id }}/Diproses/"
+class="btn btn-warning btn-sm">
+Diproses
+</a>
+
+<a href="/pesanan/status/{{ p.id }}/Dikirim/"
+class="btn btn-info btn-sm">
+Dikirim
+</a>
+
+<a href="/pesanan/status/{{ p.id }}/Selesai/"
+class="btn btn-success btn-sm">
+Selesai
+</a>
+
+<a
+href="/hapus-pesanan/{{ p.id }}/"
+class="btn btn-danger btn-sm"
+onclick="return confirm('Yakin ingin menghapus pesanan ini?')">
+
+Hapus
+
+</a>
+
+</td>
+
+{% if p.bukti_transfer %}
+
+<a href="{{ p.bukti_transfer.url }}"
+target="_blank">
+
+Lihat Bukti
+
+</a>
+
+{% endif %}
+
+</td>
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}

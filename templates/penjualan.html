@@ -1,0 +1,16 @@
+<h1>Laporan Penjualan</h1>
+
+<h3>
+Total Penjualan:
+Rp {{ total_penjualan }}
+</h3>
+
+{% for p in pesanan %}
+
+<p>
+Pesanan {{ p.id }}
+-
+Rp {{ p.total }}
+</p>
+
+{% endfor %}

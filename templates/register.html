@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register YonShop</title>
+</head>
+<body>
+
+<h2>Daftar Akun YonShop</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit">
+        Daftar
+    </button>
+</form>
+
+<p>
+    Sudah punya akun?
+    <a href="/login/">Login</a>
+</p>
+
+</body>
+</html>
